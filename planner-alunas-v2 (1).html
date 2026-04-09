@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano 21 Dias · Conquiste suas Clientes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#B8922A;--gold-light:#9A7420;--gold-dark:#7A5C10;
+  --gold-faint:rgba(184,146,42,0.08);--gold-faint2:rgba(184,146,42,0.15);
+  --bg:#F8F4ED;--bg2:#F4EFE6;--bg3:#F0EAE0;
+  --surface:#EDE6D8;--surface2:#E6DECE;
+  --border:rgba(184,146,42,0.22);--border2:rgba(184,146,42,0.38);
+  --text:#2E2210;--text2:#6B4E1A;--text3:#9A7840;
+  --con:#12A670;--con-bg:rgba(18,166,112,0.12);
+  --pos:#D4006A;--pos-bg:rgba(212,0,106,0.09);
+  --aut:#6C3FC7;--aut-bg:rgba(108,63,199,0.10);
+  --urg:#E07B00;--urg-bg:rgba(224,123,0,0.10);
+  --pearl:#FDFAF5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+#mist{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 20px 80px;}
+
+header{text-align:center;padding:70px 20px 44px;}
+.header-eyebrow{font-size:14px;font-weight:500;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+header h1{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,7vw,72px);font-weight:500;color:var(--gold-dark);line-height:1.1;margin-bottom:10px;}
+header h1 em{font-style:italic;color:var(--gold);}
+.header-sub{font-size:18px;color:var(--text3);letter-spacing:0.05em;margin-bottom:38px;}
+.gold-line{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 38px;opacity:0.7;}
+.header-desc{max-width:560px;margin:0 auto 40px;font-size:17px;color:var(--text2);line-height:1.85;font-style:italic;}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:44px;}
+.stat-card{background:rgba(253,250,245,0.85);border:1.5px solid rgba(184,146,42,0.55);border-radius:14px;padding:20px 14px;text-align:center;backdrop-filter:blur(4px);box-shadow:0 2px 16px rgba(184,146,42,0.10);}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:500;color:var(--gold-dark);line-height:1;}
+.stat-label{font-size:15px;color:var(--text3);letter-spacing:0.06em;text-transform:uppercase;margin-top:6px;}
+
+.global-progress{background:rgba(253,250,245,0.85);border:1.5px solid rgba(184,146,42,0.55);border-radius:14px;padding:22px 26px;margin-bottom:34px;backdrop-filter:blur(4px);box-shadow:0 2px 16px rgba(184,146,42,0.10);}
+.gp-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;}
+.gp-title{font-size:16px;color:var(--text2);letter-spacing:0.06em;text-transform:uppercase;}
+.gp-pct{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold-dark);}
+.gp-bar{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;}
+.gp-fill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));border-radius:3px;transition:width 0.5s ease;width:0%;}
+.gp-sub{font-size:15px;color:var(--text3);margin-top:10px;}
+
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:34px;}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--text3);}
+.leg-dot{width:10px;height:10px;border-radius:50%;}
+
+.phase-header{display:flex;align-items:center;gap:14px;margin:44px 0 18px;position:relative;}
+.phase-header::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(184,146,42,0.4),transparent);z-index:0;}
+.phase-label{position:relative;z-index:1;background:var(--bg);padding:0 16px 0 0;font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;color:var(--gold-dark);}
+.phase-badge{position:relative;z-index:1;background:var(--bg);padding:0 0 0 4px;font-size:14px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);}
+.phase-days-tag{margin-left:auto;position:relative;z-index:1;background:var(--bg);padding-left:14px;font-size:14px;color:var(--text3);}
+
+.day-card{background:rgba(253,250,245,0.88);border:1.5px solid rgba(184,146,42,0.50);border-radius:16px;margin-bottom:12px;overflow:hidden;transition:border-color 0.2s,box-shadow 0.2s;backdrop-filter:blur(4px);box-shadow:0 2px 18px rgba(184,146,42,0.09);}
+.day-card:hover{border-color:rgba(184,146,42,0.80);box-shadow:0 4px 24px rgba(184,146,42,0.18);}
+.day-card.completed{border-color:rgba(61,138,82,0.45);}
+.day-card.completed .day-header{opacity:0.6;}
+.day-header{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none;transition:background 0.15s;}
+.day-header:hover{background:rgba(184,146,42,0.05);}
+.day-num{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex-shrink:0;}
+.day-num.con{background:var(--con-bg);color:var(--con);border:1.5px solid rgba(18,166,112,0.4);}
+.day-num.pos{background:var(--pos-bg);color:var(--pos);border:1.5px solid rgba(212,0,106,0.35);}
+.day-num.aut{background:var(--aut-bg);color:var(--aut);border:1.5px solid rgba(108,63,199,0.4);}
+.day-num.urg{background:var(--urg-bg);color:var(--urg);border:1.5px solid rgba(224,123,0,0.4);}
+.day-title-wrap{flex:1;min-width:0;}
+.day-title{font-size:18px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.day-meta{font-size:14px;color:var(--text3);margin-top:3px;}
+.day-tag{font-size:13px;font-weight:500;padding:5px 14px;border-radius:20px;letter-spacing:0.05em;flex-shrink:0;}
+.day-tag.con{background:var(--con-bg);color:var(--con);}
+.day-tag.pos{background:var(--pos-bg);color:var(--pos);}
+.day-tag.aut{background:var(--aut-bg);color:var(--aut);}
+.day-tag.urg{background:var(--urg-bg);color:var(--urg);}
+.day-check{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all 0.2s;background:transparent;color:transparent;font-size:13px;}
+.day-check.done{background:var(--con);border-color:var(--con);color:white;}
+.day-chevron{font-size:17px;color:var(--text3);transition:transform 0.25s;flex-shrink:0;}
+.day-card.open .day-chevron{transform:rotate(180deg);}
+.day-body{display:none;padding:0 22px 24px;}
+.day-card.open .day-body{display:block;}
+
+.canal-block{margin-top:16px;}
+.canal-label{font-size:14px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.canal-dot{width:8px;height:8px;border-radius:50%;}
+.canal-dot.ig{background:#D4537E;}
+.canal-dot.tk{background:#c4a96a;}
+
+.content-block{background:var(--pearl);border:1.5px solid rgba(184,146,42,0.45);border-radius:12px;padding:18px 20px;margin-bottom:10px;box-shadow:0 1px 10px rgba(184,146,42,0.07);}
+.content-type{font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8a6830;margin-bottom:10px;}
+.content-hook{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:#7a5c1a;line-height:1.5;border-left:2.5px solid var(--gold);padding-left:16px;margin-bottom:14px;}
+.content-tip{font-size:17px;color:#3d2e14;line-height:1.7;margin-bottom:14px;}
+
+.copy-section{margin-top:12px;}
+.copy-toggle{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#9A7420;cursor:pointer;padding:12px 0;border-top:1px solid rgba(184,146,42,0.4);user-select:none;}
+.copy-toggle:hover{color:#7A5C10;}
+.copy-body{display:none;margin-top:12px;}
+.copy-body.open{display:block;}
+.copy-label{font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8a6830;margin-bottom:8px;}
+.copy-text{background:var(--pearl);border:1.5px solid rgba(184,146,42,0.40);border-radius:10px;padding:16px 18px;font-size:16px;color:#2a1c08;line-height:1.85;white-space:pre-wrap;font-family:'Jost',sans-serif;position:relative;box-shadow:inset 0 1px 6px rgba(184,146,42,0.06);}
+.copy-label.slides{color:#7a5c1a;font-size:13px;background:rgba(184,146,42,0.12);border-radius:6px;padding:4px 10px;display:inline-block;margin-bottom:8px;border:1px solid rgba(184,146,42,0.3);}
+.copy-btn{position:absolute;top:10px;right:10px;background:rgba(184,146,42,0.15);border:1px solid rgba(184,146,42,0.5);border-radius:6px;padding:5px 12px;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#7a5c1a;cursor:pointer;transition:background 0.15s;}
+.copy-btn:hover{background:rgba(184,146,42,0.28);}
+.copy-btn.copied{color:#2e7a4a;border-color:#2e7a4a;}
+.hashtags{margin-top:10px;font-size:15px;color:#8a6830;line-height:1.7;}
+.script-note{font-size:15px;color:#4a3010;line-height:1.75;background:rgba(184,146,42,0.08);border:1px solid rgba(184,146,42,0.3);border-radius:10px;padding:14px 16px;margin-top:10px;}
+.strategy-note{background:rgba(184,146,42,0.07);border:1.5px solid rgba(184,146,42,0.35);border-radius:12px;padding:18px 20px;margin-top:16px;display:flex;gap:12px;align-items:flex-start;}
+.strategy-icon{color:var(--gold);font-size:18px;flex-shrink:0;margin-top:2px;}
+.strategy-text{font-size:15px;color:var(--text2);line-height:1.7;}
+
+.footer{text-align:center;padding:50px 20px 34px;position:relative;z-index:1;border-top:1px solid rgba(184,146,42,0.35);margin-top:50px;}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);margin-bottom:10px;}
+.footer-sub{font-size:14px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;}
+
+/* BANNER UNIVERSO BEAUTER */
+.ub-banner{
+  position:relative;
+  z-index:1;
+  margin:60px 0 0;
+  border-radius:24px;
+  overflow:hidden;
+  background:#1a1008;
+  box-shadow:0 20px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(184,146,42,0.3);
+}
+.ub-banner-inner{
+  position:relative;
+  padding:60px 40px 56px;
+  text-align:center;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(184,146,42,0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 100%, rgba(184,146,42,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 100%, rgba(184,146,42,0.10) 0%, transparent 60%);
+}
+/* linha dourada topo */
+.ub-banner::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--gold),rgba(184,146,42,0.5),var(--gold),transparent);
+  z-index:3;
+}
+/* linha dourada base */
+.ub-banner::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(184,146,42,0.4),transparent);
+  z-index:3;
+}
+/* ornamentos de canto */
+.ub-corner{position:absolute;width:60px;height:60px;opacity:0.4;}
+.ub-corner.tl{top:14px;left:14px;border-top:1.5px solid var(--gold);border-left:1.5px solid var(--gold);}
+.ub-corner.tr{top:14px;right:14px;border-top:1.5px solid var(--gold);border-right:1.5px solid var(--gold);}
+.ub-corner.bl{bottom:14px;left:14px;border-bottom:1.5px solid var(--gold);border-left:1.5px solid var(--gold);}
+.ub-corner.br{bottom:14px;right:14px;border-bottom:1.5px solid var(--gold);border-right:1.5px solid var(--gold);}
+.ub-eyebrow{
+  font-size:12px;font-weight:600;letter-spacing:0.32em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:22px;display:flex;align-items:center;justify-content:center;gap:14px;
+  position:relative;z-index:2;
+}
+.ub-eyebrow span{display:inline-block;width:32px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));}
+.ub-eyebrow span:last-child{background:linear-gradient(90deg,var(--gold),transparent);}
+.ub-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(24px,4.5vw,40px);
+  font-weight:500;
+  font-style:italic;
+  color:#fff;
+  line-height:1.45;
+  margin-bottom:10px;
+  position:relative;z-index:2;
+  letter-spacing:0.01em;
+}
+.ub-title em{color:var(--gold);font-style:normal;}
+.ub-divider{
+  width:44px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:22px auto 28px;opacity:0.7;
+  position:relative;z-index:2;
+}
+.ub-btn{
+  display:inline-block;
+  background:transparent;
+  color:var(--gold);
+  font-family:'Jost',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:0.24em;
+  text-transform:uppercase;
+  padding:15px 48px;
+  border-radius:0;
+  border:1px solid rgba(184,146,42,0.6);
+  text-decoration:none;
+  position:relative;z-index:2;
+  transition:all 0.3s ease;
+  outline:none;
+}
+.ub-btn::before{
+  content:'';
+  position:absolute;inset:3px;
+  border:1px solid rgba(184,146,42,0.2);
+  pointer-events:none;
+  transition:opacity 0.3s;
+}
+.ub-btn:hover{
+  background:rgba(184,146,42,0.12);
+  border-color:var(--gold);
+  color:#fff;
+  box-shadow:0 0 30px rgba(184,146,42,0.2);
+}
+
+/* FOOTER NOVO */
+.footer{
+  text-align:center;
+  padding:44px 20px 30px;
+  position:relative;z-index:1;
+  border-top:1px solid rgba(184,146,42,0.2);
+  margin-top:50px;
+}
+.footer-social{display:flex;justify-content:center;gap:20px;margin-bottom:28px;}
+.social-icon{
+  width:44px;height:44px;border-radius:50%;
+  border:1.5px solid rgba(184,146,42,0.4);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);
+  transition:all 0.2s;
+  background:rgba(184,146,42,0.06);
+  text-decoration:none;
+}
+.social-icon:hover{border-color:var(--gold);background:rgba(184,146,42,0.14);transform:translateY(-2px);}
+.social-icon svg{width:20px;height:20px;fill:currentColor;}
+.footer-gold-line{width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 20px;opacity:0.6;}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);margin-bottom:8px;letter-spacing:0.04em;}
+.footer-sub{font-size:13px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;}
+
+@media(max-width:600px){
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .day-tag{display:none;}
+  .day-title{font-size:17px;}
+  .copy-text{font-size:16px;}
+}
+</style>
+</head>
+<body>
+<canvas id="mist"></canvas>
+<div class="wrap">
+
+<header>
+  <div class="header-eyebrow">Universo Beauter · Método DNA Beauter</div>
+  <h1>21 Dias para<br><em>Conquistar Clientes</em></h1>
+  <div class="header-sub">Seu calendário de conteúdo · Instagram + TikTok · resultados reais</div>
+  <div class="gold-line"></div>
+  <div class="header-desc">Um guia dia a dia para você, profissional da beleza, parar de postar no escuro e começar a conquistar clientes de verdade — com conteúdo estratégico, autêntico e copy pronta pra usar.</div>
+</header>
+
+<div class="stats">
+  <div class="stat-card"><div class="stat-val">21</div><div class="stat-label">dias</div></div>
+  <div class="stat-card"><div class="stat-val">42+</div><div class="stat-label">conteúdos</div></div>
+  <div class="stat-card"><div class="stat-val">4</div><div class="stat-label">fases</div></div>
+  <div class="stat-card"><div class="stat-val" id="done-count">0</div><div class="stat-label">concluídos</div></div>
+</div>
+
+<div class="global-progress">
+  <div class="gp-top"><span class="gp-title">Progresso geral</span><span class="gp-pct" id="gp-pct">0%</span></div>
+  <div class="gp-bar"><div class="gp-fill" id="gp-fill"></div></div>
+  <div class="gp-sub" id="gp-sub">0 de 21 dias concluídos</div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="leg-dot" style="background:var(--con)"></div> Conexão</div>
+  <div class="legend-item"><div class="leg-dot" style="background:var(--pos)"></div> Posicionamento</div>
+  <div class="legend-item"><div class="leg-dot" style="background:var(--aut)"></div> Autoridade</div>
+  <div class="legend-item"><div class="leg-dot" style="background:var(--urg)"></div> Conversão</div>
+</div>
+
+<!-- ===== FASE 1 ===== -->
+<div class="phase-header">
+  <span class="phase-label">Fase 1 — Conexão</span>
+  <span class="phase-badge">desperte confiança</span>
+  <span class="phase-days-tag">Dias 1–7</span>
+</div>
+
+<!-- DIA 1 -->
+<div class="day-card" id="card-1">
+  <div class="day-header" onclick="toggleCard(1)">
+    <div class="day-num con">1</div>
+    <div class="day-title-wrap"><div class="day-title">Se apresente de verdade — quem é você?</div><div class="day-meta">Semana 1 · Reels + TikTok</div></div>
+    <span class="day-tag con">Conexão</span>
+    <div class="day-check" id="check-1" onclick="toggleCheck(event,1)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Reels 30–45s</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Grave um vídeo se apresentando de forma humana e verdadeira."</div>
+        <div class="content-tip">Olha pra câmera com naturalidade. Diga seu nome, o que você faz e por que escolheu essa profissão. Não precisa ser perfeito — precisa ser real. Quem se conecta com você vai querer te seguir. Final: convide quem está vendo a te seguir para os próximos 21 dias.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram (adapte com seus dados)</div>
+            <div class="copy-text" id="ct-1-ig">Oi, me chama de [seu nome]. 🤍
+
+Sou [sua profissão] e escolhi essa área porque acredito que [motivo genuíno — ex: toda mulher merece se sentir bonita e confiante no próprio corpo].
+
+O que me move não é só o resultado técnico — é o momento em que minha cliente olha no espelho e sorri.
+
+Por aqui você vai encontrar:
+✦ Dicas reais da área de [sua especialidade]
+✦ Bastidores do meu trabalho
+✦ Conteúdo que te ajuda a decidir antes mesmo de agendar
+
+Me segue — nos próximos 21 dias vou postar todo dia com muito cuidado pra você. 🤍
+
+#[suaprofissão] #profissionaldebeleza #beleza #[suacidade] #conquistabeauter</div>
+            <button class="copy-btn" onclick="copyText('ct-1-ig', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">Script — TikTok (fala direta, grave em cortes)</div>
+            <div class="copy-text" id="ct-1-tk">[Olha pra câmera, tom de conversa]
+"Oi! Deixa eu me apresentar porque você merece saber com quem está falando."
+
+[Corte 1] "Meu nome é [seu nome], sou [sua profissão] e me apaixonei por essa área porque [motivo real e curto]."
+
+[Corte 2] "Aqui você vai encontrar conteúdo sobre [sua área], resultados reais e bastidores do meu trabalho."
+
+[Corte 3] "Me segue — você não vai se arrepender. A gente está só começando. 💛"</div>
+            <button class="copy-btn" onclick="copyText('ct-1-tk', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 2 -->
+<div class="day-card" id="card-2">
+  <div class="day-header" onclick="toggleCard(2)">
+    <div class="day-num con">2</div>
+    <div class="day-title-wrap"><div class="day-title">Fale com sua cliente ideal — ela precisa se reconhecer</div><div class="day-meta">Semana 1 · Stories + Post</div></div>
+    <span class="day-tag con">Conexão</span>
+    <div class="day-check" id="check-2" onclick="toggleCheck(event,2)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Post + Stories</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Descreva sua cliente ideal com tanta precisão que ela sinta que o post foi feito só pra ela."</div>
+        <div class="content-tip">Pense na mulher que você quer atender: quais são as dores dela, os desejos dela, o que ela teme, o que ela sonha. Quando alguém se vê descrita num post, ela para, salva e te segue. Use esse poder hoje.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-2-ig">Esse post é pra você — especificamente.
+
+Pra você que:
+
+✦ Cuida de todo mundo, mas sempre deixa a si mesma por último
+✦ Quer se sentir bonita, mas fica adiando porque "não tem tempo"
+✦ Já tentou várias coisas e nunca teve o resultado que esperava
+✦ Sente que merece mais — e está completamente certa nisso
+
+Você não precisa escolher entre praticidade e se sentir bem.
+
+Você precisa de alguém que entenda o seu ritmo e entregue resultado de verdade.
+
+É exatamente isso que eu faço.
+
+Me chama no direct ou clica no link na bio. 💛
+
+#clienteideal #[suaprofissão] #beleza #autoestima #cuidadospessoais #mulheresempoderadas</div>
+            <button class="copy-btn" onclick="copyText('ct-2-ig', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">Story — sequência rápida</div>
+            <div class="copy-text" id="ct-2-story">Story 1: "Esse story é pra um tipo específico de pessoa 👇"
+Story 2: "Pra quem sempre coloca o cuidado dos outros na frente do próprio"
+Story 3: "Pra quem quer se sentir bonita mas não sabe por onde começar"
+Story 4: "Pra quem cansou de resultado que não dura"
+Story 5: "Se você se identificou — me chama. Estou aqui pra você. 💛"
+Story 6: Caixinha de perguntas: "Me conta: qual é o seu maior desafio com [sua área]?"</div>
+            <button class="copy-btn" onclick="copyText('ct-2-story', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 3 -->
+<div class="day-card" id="card-3">
+  <div class="day-header" onclick="toggleCard(3)">
+    <div class="day-num con">3</div>
+    <div class="day-title-wrap"><div class="day-title">Antes e depois — mostre a transformação real</div><div class="day-meta">Semana 1 · Reels + Carrossel</div></div>
+    <span class="day-tag con">Conexão</span>
+    <div class="day-check" id="check-3" onclick="toggleCheck(event,3)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Reels ou Carrossel</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Poste um antes e depois real de um trabalho seu. O foco é no emocional, não só no técnico."</div>
+        <div class="content-tip">Escolha um resultado que te orgulha. Fotografe o antes e o depois com boa iluminação. Na legenda, não fale só do serviço — fale de como sua cliente chegou e como saiu. O sentimento vende mais que a técnica.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-3-ig">Ela chegou quieta. Foi embora sorrindo.
+
+Isso acontece quando técnica e cuidado andam juntos.
+
+Não é só [nome do serviço]. É devolver pra ela o prazer de se olhar no espelho.
+
+Quer sentir essa transformação também?
+
+Agenda pelo link na bio ou me chama no direct. 💛
+
+#antesedepois #transformação #[seuserviço] #[suaprofissão] #autoestima #beleza #[suacidade]</div>
+            <button class="copy-btn" onclick="copyText('ct-3-ig', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">✦ Slides do Carrossel — Antes e Depois (monte no Canva)</div>
+            <div class="copy-text" id="ct-3-carr">SLIDE 1 — Capa (foto do DEPOIS em destaque)
+Texto: "A transformação que ela não esperava 🤍"
+Visual: foto do resultado final, bem iluminada
+
+SLIDE 2 — O ANTES
+Legenda da foto: "Como ela chegou"
+Texto pequeno: "Sem brilho · cansada · sem confiança"
+Tom: empático, sem julgamento
+
+SLIDE 3 — O PROCESSO
+"O que fizemos: [descreva o serviço em 1–2 linhas]"
+"Duração: [X horas/minutos]"
+
+SLIDE 4 — O DEPOIS
+Foto do resultado
+Texto: "Como ela saiu: radiante, confiante, ela mesma 💛"
+
+SLIDE 5 — O que ela sentiu
+"[Trecho de depoimento dela, se tiver]"
+Ou: "Cada cliente merece sair assim."
+
+SLIDE 6 — CTA
+"Quer esse resultado? Me chama no direct 💛"
+"Link na bio para agendar"</div>
+            <button class="copy-btn" onclick="copyText('ct-3-carr', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 4 -->
+<div class="day-card" id="card-4">
+  <div class="day-header" onclick="toggleCard(4)">
+    <div class="day-num pos">4</div>
+    <div class="day-title-wrap"><div class="day-title">Dica de ouro — eduque e conquiste autoridade</div><div class="day-meta">Semana 1 · Carrossel educativo</div></div>
+    <span class="day-tag pos">Posicionamento</span>
+    <div class="day-check" id="check-4" onclick="toggleCheck(event,4)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Carrossel 5–8 slides</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Ensine algo de verdade sobre sua área. Quem educa, vende sem precisar vender."</div>
+        <div class="content-tip">Liste 3 erros comuns que suas clientes cometem na área em que você trabalha. Explique cada um e dê a solução. Esse tipo de conteúdo gera salvamentos e compartilhamentos — e te posiciona como especialista antes mesmo de qualquer venda.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-4-ig">Você sabia que [erro comum da sua área] pode estar sabotando o seu resultado?
+
+Antes de qualquer coisa, é importante entender o que está indo errado — pra poder corrigir de vez.
+
+Essas 3 dicas mudaram a vida das minhas clientes. Salva esse carrossel! 💛
+
+Comenta aqui qual dos erros você costumava cometer!
+
+#dicasde[área] #[suaprofissão] #beleza #cuidadospessoais #[seunicho]</div>
+            <button class="copy-btn" onclick="copyText('ct-4-ig', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">✦ Slides do Carrossel — Dica de Ouro (monte no Canva)</div>
+            <div class="copy-text" id="ct-4-carr">SLIDE 1 — Capa (gancho forte)
+Título: "3 erros que estão sabotando o seu [resultado] 👇"
+Subtítulo: "O erro nº [X] é o mais comum — e o mais fácil de corrigir"
+Visual: fundo com sua cor, tipografia grande e chamativa
+
+SLIDE 2 — Erro nº 1
+Título: "ERRO 1: [nome do erro]"
+Ex: "Usar [produto/técnica errada] sem saber seu tipo"
+Explicação curta (2–3 linhas)
+Ícone ✗ em destaque
+
+SLIDE 3 — Erro nº 2
+Título: "ERRO 2: [nome do erro]"
+Ex: "Pular a etapa de [preparação/hidratação/etc]"
+Explicação: consequência desse erro no resultado
+Ícone ✗
+
+SLIDE 4 — Erro nº 3
+Título: "ERRO 3: [nome do erro]"
+Ex: "Não fazer a manutenção no prazo certo"
+Ícone ✗
+
+SLIDE 5 — A solução
+Título: "Como corrigir tudo isso:"
+✓ [Solução para o erro 1]
+✓ [Solução para o erro 2]
+✓ [Solução para o erro 3]
+
+SLIDE 6 — CTA
+"Quer resolver isso de vez? Me chama! 💛"
+"Eu cuido de tudo pra você"
+Seu @instagram + link na bio</div>
+            <button class="copy-btn" onclick="copyText('ct-4-carr', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 5 -->
+<div class="day-card" id="card-5">
+  <div class="day-header" onclick="toggleCard(5)">
+    <div class="day-num con">5</div>
+    <div class="day-title-wrap"><div class="day-title">Depoimento real — deixe sua cliente falar por você</div><div class="day-meta">Semana 1 · Stories + Post</div></div>
+    <span class="day-tag con">Conexão</span>
+    <div class="day-check" id="check-5" onclick="toggleCheck(event,5)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Stories + Post</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Compartilhe um depoimento genuíno de uma cliente. Isso humaniza e vende mais que qualquer propaganda."</div>
+        <div class="content-tip">Use um print de mensagem no WhatsApp, um áudio ou um vídeo curto de uma cliente satisfeita (sempre com autorização). Adicione na legenda como você se sentiu ao receber esse retorno. Provas sociais reais são o conteúdo que mais converte na beleza.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-5-ig">Mensagens assim são o combustível do meu trabalho. 🤍
+
+Quando [nome da cliente / "ela"] me mandou isso, eu reli umas três vezes.
+
+Porque é pra isso que eu trabalho — não só pelo resultado estético, mas por essa sensação que ela descreveu.
+
+Se você ainda não veio me visitar, esse é o sinal.
+
+Agenda pelo link na bio. 💛
+
+#depoimento #resultado #[suaprofissão] #clientesatisfeita #beleza #[suacidade]</div>
+            <button class="copy-btn" onclick="copyText('ct-5-ig', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">Story — sequência rápida</div>
+            <div class="copy-text" id="ct-5-story">Story 1: Print/vídeo do depoimento
+Story 2: "Isso me fez muito bem de ler 🥹"
+Story 3: "É por isso que faço o que faço"
+Story 4: "Quer sentir isso também? Me chama no direct 💛"</div>
+            <button class="copy-btn" onclick="copyText('ct-5-story', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 6 -->
+<div class="day-card" id="card-6">
+  <div class="day-header" onclick="toggleCard(6)">
+    <div class="day-num pos">6</div>
+    <div class="day-title-wrap"><div class="day-title">Bastidores — mostre o que acontece nos bastidores</div><div class="day-meta">Semana 1 · Reels curto</div></div>
+    <span class="day-tag pos">Posicionamento</span>
+    <div class="day-check" id="check-6" onclick="toggleCheck(event,6)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Reels 15–30s</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Mostre os bastidores do seu trabalho. Ambiente organizado e cuidado transmite profissionalismo."</div>
+        <div class="content-tip">Grave seu espaço, seus produtos, o preparo antes de um atendimento. Faça uma transição: antes do atendimento → durante → resultado. Use um áudio tendência no Reels. Não precisa falar — deixe as imagens contarem a história.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-6-ig">Cada detalhe pensado com cuidado — porque você merece muito mais do que um serviço qualquer.
+
+Aqui você não só sai mais bonita. Você sai mais você.
+
+Agenda aberta para [mês/período]. Link na bio. 💛
+
+#bastidores #[seuserviço] #[suaprofissão] #[suacidade] #detalhes #profissionalismo</div>
+            <button class="copy-btn" onclick="copyText('ct-6-ig', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 7 -->
+<div class="day-card" id="card-7">
+  <div class="day-header" onclick="toggleCard(7)">
+    <div class="day-num con">7</div>
+    <div class="day-title-wrap"><div class="day-title">Por que você escolheu essa profissão?</div><div class="day-meta">Semana 1 · Reels pessoal</div></div>
+    <span class="day-tag con">Conexão</span>
+    <div class="day-check" id="check-7" onclick="toggleCheck(event,7)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Reels 45–60s</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Conte a história por trás da sua escolha. Vulnerabilidade real cria conexão profunda."</div>
+        <div class="content-tip">Fale de forma genuína sobre o que te trouxe até aqui. Pode ser algo bonito ou algo difícil — o importante é que seja verdadeiro. Quem assiste quer conhecer o ser humano por trás da profissional. Esse tipo de conteúdo gera comentários e DMs espontâneos.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-7-ig">Tem uma história por trás de cada profissional.
+
+A minha começou quando [motivo genuíno — ex: precisei encontrar uma saída / me apaixonei pela transformação que o serviço causava nas pessoas / queria ser minha própria chefe].
+
+Foi nesse momento que entendi que essa profissão não é só sobre beleza. É sobre [o que realmente te move].
+
+Hoje, cada atendimento me lembra por que eu escolhi esse caminho.
+
+Qual é a sua história? Me conta nos comentários. 💛
+
+#história #profissional #beleza #propósito #[suaprofissão] #empreendedora</div>
+            <button class="copy-btn" onclick="copyText('ct-7-ig', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+      <div class="strategy-note">
+        <span class="strategy-icon">◆</span>
+        <span class="strategy-text"><strong style="color:var(--gold-light)">Semana 1 concluída!</strong> Você estabeleceu presença, mostrou quem é e entregou valor real. Agora começa a fase de autoridade — onde sua cliente em potencial passa a te enxergar como referência na área.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FASE 2 ===== -->
+<div class="phase-header">
+  <span class="phase-label">Fase 2 — Autoridade</span>
+  <span class="phase-badge">seja a referência</span>
+  <span class="phase-days-tag">Dias 8–14</span>
+</div>
+
+<!-- DIA 8 -->
+<div class="day-card" id="card-8">
+  <div class="day-header" onclick="toggleCard(8)">
+    <div class="day-num aut">8</div>
+    <div class="day-title-wrap"><div class="day-title">Por que te escolher? — mostre seus diferenciais</div><div class="day-meta">Semana 2 · Reels + TikTok</div></div>
+    <span class="day-tag aut">Autoridade</span>
+    <div class="day-check" id="check-8" onclick="toggleCheck(event,8)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Reels</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Fale com clareza e sem arrogância sobre o que te diferencia das outras profissionais."</div>
+        <div class="content-tip">Pense: o que você faz que vai além do serviço? Pode ser o atendimento, a atenção ao detalhe, o ambiente, o tempo de dedicação, o pós-atendimento. Seja específica e genuína — não copie falas genéricas. Sua diferença verdadeira é o que convence.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-8-ig">Existem várias [profissões] incríveis por aí.
+
+Então por que me escolher?
+
+Porque aqui você vai encontrar:
+
+✦ [Diferencial 1 — ex: atendimento individualizado, sem pressa]
+✦ [Diferencial 2 — ex: produtos selecionados para o seu tipo]
+✦ [Diferencial 3 — ex: resultado que dura, não só na hora]
+✦ [Diferencial 4 — ex: um espaço onde você pode ser você mesma]
+
+Não vendo serviço. Entrego experiência.
+
+E quando você sentir a diferença, vai entender.
+
+Agenda pelo link na bio. 💛
+
+#diferenciais #[suaprofissão] #experiência #beleza #atendimento #[suacidade]</div>
+            <button class="copy-btn" onclick="copyText('ct-8-ig', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">Script — TikTok</div>
+            <div class="copy-text" id="ct-8-tk">[Tom direto, confiante]
+"Me perguntam muito: por que te escolher? Vou ser honesta."
+
+[Corte 1] "Porque eu trato cada cliente como se fosse única. Não existe atendimento padrão aqui."
+
+[Corte 2] "Porque eu me atualizo, estudo e me importo com o resultado — não só com a hora passar."
+
+[Final com sorriso] "Se isso é o que você procura — me chama. Vai valer cada centavo."</div>
+            <button class="copy-btn" onclick="copyText('ct-8-tk', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 9 -->
+<div class="day-card" id="card-9">
+  <div class="day-header" onclick="toggleCard(9)">
+    <div class="day-num aut">9</div>
+    <div class="day-title-wrap"><div class="day-title">FAQ — responda as dúvidas antes de perguntarem</div><div class="day-meta">Semana 2 · Carrossel</div></div>
+    <span class="day-tag aut">Autoridade</span>
+    <div class="day-check" id="check-9" onclick="toggleCheck(event,9)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Carrossel</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Antecipe as dúvidas que impedem sua cliente de agendar. Quem responde antes, converte mais."</div>
+        <div class="content-tip">Pense nas 5 perguntas que você mais recebe no direct ou WhatsApp: preço, duração, preparo, contraindicações, como agendar. Responda cada uma com clareza e carinho. Esse carrossel vai ser salvo várias vezes e vai funcionar como um vendedor automático.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-9-ig">Toda semana recebo as mesmas dúvidas no direct.
+
+Então resolvi responder tudo de uma vez — salva esse carrossel! 💛
+
+Ainda ficou alguma dúvida? Me manda mensagem — adoro conversar!
+
+#perguntasfrequentes #[seuserviço] #[suaprofissão] #dúvidas #beleza #[suacidade]</div>
+            <button class="copy-btn" onclick="copyText('ct-9-ig', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">✦ Slides do Carrossel — FAQ (monte no Canva)</div>
+            <div class="copy-text" id="ct-9-carr">SLIDE 1 — Capa
+Título: "As 5 perguntas que todo mundo me faz 👇"
+Subtítulo: "Respostas honestas sobre [sua área/serviço]"
+
+SLIDE 2 — Pergunta 1
+❓ "Quanto tempo dura o atendimento?"
+✅ "O atendimento de [serviço] leva em média [X horas/minutos]. Você sai sem pressa, com resultado completo."
+
+SLIDE 3 — Pergunta 2
+❓ "Precisa se preparar antes?"
+✅ "[Sim/Não + explique — ex: venha com o cabelo lavado / sem esmalte / etc]"
+"Eu te oriento por completo antes de você vir"
+
+SLIDE 4 — Pergunta 3
+❓ "Qual é o valor?"
+✅ "[Serviço principal] a partir de R$[X]"
+"Formas de pagamento: [Pix, cartão, etc]"
+
+SLIDE 5 — Pergunta 4
+❓ "Tem contraindicação?"
+✅ "[Liste contraindicações, se houver]"
+"Em caso de dúvida, me manda mensagem antes de agendar"
+
+SLIDE 6 — Pergunta 5
+❓ "Como agendar?"
+✅ "Pelo link na bio ou me chama no direct 💛"
+"Atendo [dias da semana] das [horário]"
+
+SLIDE 7 — CTA final
+"Ainda tem dúvida? Me manda mensagem!"
+"Respondo sempre com carinho 🤍"</div>
+            <button class="copy-btn" onclick="copyText('ct-9-carr', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 10 -->
+<div class="day-card" id="card-10">
+  <div class="day-header" onclick="toggleCard(10)">
+    <div class="day-num aut">10</div>
+    <div class="day-title-wrap"><div class="day-title">Mito vs. verdade — quebre as crenças da sua área</div><div class="day-meta">Semana 2 · Carrossel + TikTok</div></div>
+    <span class="day-tag aut">Autoridade</span>
+    <div class="day-check" id="check-10" onclick="toggleCheck(event,10)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Carrossel</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Liste os mitos mais comuns da sua área e derrube cada um com a verdade técnica."</div>
+        <div class="content-tip">Existem crenças erradas que impedem clientes de buscar seu serviço. Quebre cada uma com embasamento e sem arrogância. Esse formato gera salvamentos, compartilhamentos e comentários — e te posiciona como especialista antes mesmo de qualquer venda.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-10-ig">Tem muita informação errada circulando sobre [sua área].
+
+E isso prejudica quem quer resultado de verdade.
+
+Salva esse post pra ter sempre à mão. E me manda qual mito você já acreditou! 👇
+
+#mitos #verdades #[suaárea] #profissionaldebeleza #educação #beleza</div>
+            <button class="copy-btn" onclick="copyText('ct-10-ig', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">✦ Slides do Carrossel — Mito vs. Verdade (monte no Canva)</div>
+            <div class="copy-text" id="ct-10-carr">SLIDE 1 — Capa
+Título: "Mitos sobre [sua área] que precisam parar 🚫"
+Subtítulo: "Verdades que só uma profissional te conta"
+
+SLIDE 2 — Mito 1
+✗ MITO: "[Mito comum da sua área]"
+Ex: "Você precisa lavar o cabelo todos os dias"
+✓ VERDADE: "[Resposta técnica correta]"
+Ex: "Lavar demais resseca os fios e estimula oleosidade"
+
+SLIDE 3 — Mito 2
+✗ MITO: "[Mito 2]"
+✓ VERDADE: "[Resposta técnica]"
+
+SLIDE 4 — Mito 3
+✗ MITO: "[Mito 3]"
+✓ VERDADE: "[Resposta]"
+
+SLIDE 5 — Mito 4
+✗ MITO: "[Mito 4]"
+✓ VERDADE: "[Resposta]"
+
+SLIDE 6 — CTA
+"Agora que você sabe a verdade — vem fazer certo! 💛"
+"Me chama e agende sua avaliação"</div>
+            <button class="copy-btn" onclick="copyText('ct-10-carr', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 11 -->
+<div class="day-card" id="card-11">
+  <div class="day-header" onclick="toggleCard(11)">
+    <div class="day-num aut">11</div>
+    <div class="day-title-wrap"><div class="day-title">Portfólio — galeria de resultados variados</div><div class="day-meta">Semana 2 · Carrossel de fotos</div></div>
+    <span class="day-tag aut">Autoridade</span>
+    <div class="day-check" id="check-11" onclick="toggleCheck(event,11)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Carrossel de fotos</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Monte uma galeria com trabalhos variados. Isso prova versatilidade e gera desejo."</div>
+        <div class="content-tip">Selecione 6 a 10 fotos de trabalhos diferentes — estilos, resultados, tipos de cliente. Capriche na iluminação e no enquadramento. Cada foto deve ter uma pequena legenda interna com o contexto. Carrosseis com qualidade de portfólio são muito salvos e compartilhados.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-11-ig">Cada trabalho é único. Cada cliente, especial.
+
+Aqui tem um pouquinho do que entrego todos os dias — com técnica, cuidado e muito carinho.
+
+Arrasta pra ver os resultados 💛
+
+Qual foi o seu favorito? Me conta nos comentários!
+
+Link na bio para agendar.
+
+#portfólio #resultados #[suaprofissão] #beleza #[suacidade] #transformação</div>
+            <button class="copy-btn" onclick="copyText('ct-11-ig', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 12 -->
+<div class="day-card" id="card-12">
+  <div class="day-header" onclick="toggleCard(12)">
+    <div class="day-num aut">12</div>
+    <div class="day-title-wrap"><div class="day-title">Sua história de superação — seja humana</div><div class="day-meta">Semana 2 · Reels pessoal</div></div>
+    <span class="day-tag aut">Autoridade</span>
+    <div class="day-check" id="check-12" onclick="toggleCheck(event,12)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Reels 45–60s</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Conte um desafio real que você superou na sua carreira. Vulnerabilidade autêntica cria conexão profunda."</div>
+        <div class="content-tip">Não precisa ser dramático — basta ser verdadeiro. Pode ser um momento de dúvida, uma dificuldade no começo, uma vez que pensou em desistir. Compartilhe o aprendizado que veio depois. Esse tipo de conteúdo gera comentários emocionados e seguidores que viram fãs.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-12-ig">Tem uma coisa que poucos sabem sobre mim.
+
+No começo da minha carreira, eu [desafio real — ex: trabalhei de graça por meses / duvidei se estava no lugar certo / quis desistir mais de uma vez].
+
+Foi exatamente nesse momento que aprendi o que mais importa nessa profissão: [aprendizado genuíno].
+
+Hoje olho pra trás e sou grata por cada dificuldade. Porque foi ela que me tornou a profissional que sou.
+
+Se você está passando por algo difícil agora — me conta nos comentários. Você não está sozinha. 🤍
+
+#história #superação #profissional #beleza #empreendedora #jornada</div>
+            <button class="copy-btn" onclick="copyText('ct-12-ig', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 13 -->
+<div class="day-card" id="card-13">
+  <div class="day-header" onclick="toggleCard(13)">
+    <div class="day-num aut">13</div>
+    <div class="day-title-wrap"><div class="day-title">Processo do atendimento — mostre o que acontece</div><div class="day-meta">Semana 2 · Reels imersivo</div></div>
+    <span class="day-tag aut">Autoridade</span>
+    <div class="day-check" id="check-13" onclick="toggleCheck(event,13)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Reels 30–60s</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Grave o passo a passo do seu atendimento. Quem vê, quer estar ali."</div>
+        <div class="content-tip">Mostre a chegada da cliente, a preparação, o processo, a finalização. Use música suave, cortes lentos, foco nos detalhes. Mesmo sem falar, esse vídeo comunica profissionalismo, cuidado e qualidade. Resultado: a pessoa assiste e pensa "quero marcar horário".</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-13-ig">É assim que um atendimento acontece aqui.
+
+Sem pressa. Sem atalho. Com atenção em cada detalhe.
+
+Porque você merece mais do que um serviço passado rápido.
+
+Agenda pelo link na bio. 💛
+
+#atendimento #bastidores #[suaprofissão] #[seuserviço] #cuidado #beleza #[suacidade]</div>
+            <button class="copy-btn" onclick="copyText('ct-13-ig', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 14 -->
+<div class="day-card" id="card-14">
+  <div class="day-header" onclick="toggleCard(14)">
+    <div class="day-num aut">14</div>
+    <div class="day-title-wrap"><div class="day-title">Engajamento — pergunte e ouça sua audiência</div><div class="day-meta">Semana 2 · Stories interativos</div></div>
+    <span class="day-tag aut">Autoridade</span>
+    <div class="day-check" id="check-14" onclick="toggleCheck(event,14)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Stories com enquetes e caixinha</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Use os Stories para criar conversa. Quem responde você já está aquecida para agendar."</div>
+        <div class="content-tip">Crie stories com enquetes, caixinha de perguntas e "isso ou aquilo". Responda cada mensagem no direct com atenção. Esse movimento sinaliza pro algoritmo que você tem engajamento alto — e aquece quem ainda não agendou.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Story — sequência de engajamento</div>
+            <div class="copy-text" id="ct-14-story">Story 1 (enquete): "Você cuida de [sua área] com que frequência?"
+Opções: "Todo mês ✓" | "Quando lembro 😅"
+
+Story 2 (enquete): "Você prefere atendimento:"
+Opções: "De manhã ☀️" | "À tarde/noite 🌙"
+
+Story 3 (caixinha): "Me faz uma pergunta sobre [sua área] — respondo todas!"
+
+Story 4 (isso ou aquilo): "[Serviço A] ou [Serviço B]? Me conta qual você mais gosta!"
+
+Story 5: Responda as dúvidas da caixinha em vídeo ou texto — isso mostra que você é acessível e especialista ao mesmo tempo.</div>
+            <button class="copy-btn" onclick="copyText('ct-14-story', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+      <div class="strategy-note">
+        <span class="strategy-icon">◆</span>
+        <span class="strategy-text"><strong style="color:var(--gold-light)">Semana 2 concluída!</strong> Você já é reconhecida como autoridade na sua área. A partir de agora começa a fase de desejo — onde sua audiência vai começar a querer ativamente o que você oferece.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FASE 3 ===== -->
+<div class="phase-header">
+  <span class="phase-label">Fase 3 — Desejo</span>
+  <span class="phase-badge">faça sua cliente querer</span>
+  <span class="phase-days-tag">Dias 15–18</span>
+</div>
+
+<!-- DIA 15 -->
+<div class="day-card" id="card-15">
+  <div class="day-header" onclick="toggleCard(15)">
+    <div class="day-num pos">15</div>
+    <div class="day-title-wrap"><div class="day-title">Venda a experiência — não só o serviço</div><div class="day-meta">Semana 3 · Reels atmosférico</div></div>
+    <span class="day-tag pos">Posicionamento</span>
+    <div class="day-check" id="check-15" onclick="toggleCheck(event,15)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Reels imersivo</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Crie um vídeo que faça sua cliente imaginar como seria estar no seu espaço."</div>
+        <div class="content-tip">Grave com música suave, cortes lentos e foco nos detalhes do ambiente: o aconchego, os produtos, a iluminação, o cuidado. A legenda deve descrever a experiência sensorial — o que a cliente vai sentir, não só o que vai receber. Isso gera desejo real de agendar.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-15-ig">Você entra. Eu te recebo com atenção total.
+Sem pressa. Sem olho no celular. Só você.
+
+Conversamos. Entendo o que você precisa — não só tecnicamente, mas como você quer se sentir.
+
+Então começa o trabalho. Com cuidado, com presença, com amor pelo que faço.
+
+E quando o espelho aparece... você sorri. Sempre.
+
+É isso que eu ofereço. Uma experiência que vai além do resultado.
+
+Agenda pelo link na bio. 💛
+
+#experiência #atendimento #[suaprofissão] #cuidado #beleza #[suacidade]</div>
+            <button class="copy-btn" onclick="copyText('ct-15-ig', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 16 -->
+<div class="day-card" id="card-16">
+  <div class="day-header" onclick="toggleCard(16)">
+    <div class="day-num pos">16</div>
+    <div class="day-title-wrap"><div class="day-title">Foque em um serviço — apresente com profundidade</div><div class="day-meta">Semana 3 · Carrossel especializado</div></div>
+    <span class="day-tag pos">Posicionamento</span>
+    <div class="day-check" id="check-16" onclick="toggleCheck(event,16)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Carrossel técnico</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Escolha um serviço específico e apresente com profundidade. Conteúdo específico converte mais que genérico."</div>
+        <div class="content-tip">Monte um carrossel sobre um único serviço: o que é, pra quem é indicado, como funciona, quanto tempo dura, qual o investimento, como agendar. Esse formato funciona como uma mini página de vendas e fica salvo como referência pelas suas seguidoras.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-16-ig">Tudo que você precisa saber sobre [serviço específico] — em um post.
+
+✦ O que é: [descrição simples]
+✦ Pra quem é indicado: [perfil]
+✦ Como funciona: [processo em 2–3 linhas]
+✦ Duração do resultado: [tempo]
+✦ Investimento: a partir de R$[valor]
+✦ Como agendar: link na bio ou direct
+
+Ficou alguma dúvida? Me manda mensagem — respondo pessoalmente. 💛
+
+#[serviçoespecífico] #[suaprofissão] #beleza #[suacidade] #resultado #[nicho]</div>
+            <button class="copy-btn" onclick="copyText('ct-16-ig', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">✦ Slides do Carrossel — Serviço Específico (monte no Canva)</div>
+            <div class="copy-text" id="ct-16-carr">SLIDE 1 — Capa
+Título: "Tudo sobre [nome do serviço] 💛"
+Subtítulo: "O que é, como funciona e o resultado que você pode esperar"
+Visual: foto impactante do resultado
+
+SLIDE 2 — O que é?
+Título: "O que é [serviço]?"
+Texto: "[Explicação simples, sem termos técnicos complexos]"
+"Em resumo: [benefício principal em 1 frase]"
+
+SLIDE 3 — Pra quem é indicado?
+Título: "Esse serviço é pra você que:"
+✦ [Perfil 1]
+✦ [Perfil 2]
+✦ [Perfil 3]
+
+SLIDE 4 — Como funciona?
+Passo 1: [etapa inicial]
+Passo 2: [etapa principal]
+Passo 3: [finalização]
+"Duração: [X horas/minutos]"
+
+SLIDE 5 — O resultado
+"O que você vai sentir:"
+[Resultado emocional] · [Resultado estético] · [Durabilidade]
+Visual: foto de resultado real
+
+SLIDE 6 — Investimento
+"A partir de R$[valor]"
+"Formas de pagamento: [Pix / cartão]"
+
+SLIDE 7 — Como agendar
+"Pronta pra experimentar? 💛"
+"Link na bio ou me chama no direct"</div>
+            <button class="copy-btn" onclick="copyText('ct-16-carr', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 17 -->
+<div class="day-card" id="card-17">
+  <div class="day-header" onclick="toggleCard(17)">
+    <div class="day-num pos">17</div>
+    <div class="day-title-wrap"><div class="day-title">Indicação — ative sua rede de clientes atuais</div><div class="day-meta">Semana 3 · Stories interativos</div></div>
+    <span class="day-tag pos">Posicionamento</span>
+    <div class="day-check" id="check-17" onclick="toggleCheck(event,17)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Stories</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Uma cliente satisfeita que indica vale mais que qualquer anúncio. Peça indicações de forma elegante."</div>
+        <div class="content-tip">Crie uma sequência de stories pedindo que suas clientes atuais indiquem amigas. Ofereça um benefício real se quiser potencializar — um desconto, prioridade na agenda, ou um mimo. Isso ativa sua rede de forma orgânica e traz clientes que já chegam com confiança.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Story — sequência de indicação</div>
+            <div class="copy-text" id="ct-17-story">Story 1: "Uma pergunta pra você que já me conhece 💛"
+Story 2: "Tem alguém na sua vida que precisa [resultado que você entrega]?"
+Story 3: "Marca ela aqui nos comentários — ou manda esse story pra ela"
+Story 4: "Vou tratar ela com o mesmo carinho que trato você 🤍"
+Story 5: "Juntas, a gente cresce. Obrigada por confiar e indicar!"
+
+— — —
+
+Post de recompensa (opcional):
+"Indique uma amiga e vocês duas ganham [benefício — ex: 10% off / brinde / prioridade na agenda].
+Me chama no direct pra participar. 💛"</div>
+            <button class="copy-btn" onclick="copyText('ct-17-story', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 18 -->
+<div class="day-card" id="card-18">
+  <div class="day-header" onclick="toggleCard(18)">
+    <div class="day-num pos">18</div>
+    <div class="day-title-wrap"><div class="day-title">Resultado específico — mostre quem você já transformou</div><div class="day-meta">Semana 3 · Reels + Stories</div></div>
+    <span class="day-tag pos">Posicionamento</span>
+    <div class="day-check" id="check-18" onclick="toggleCheck(event,18)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Reels + Stories</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Destaque uma transformação específica com contexto completo. Histórias reais vendem mais que qualquer argumento."</div>
+        <div class="content-tip">Escolha uma cliente marcante — alguém que chegou com uma dificuldade específica e saiu transformada. Conte a história: como ela chegou, o que foi feito, como ela ficou, o que ela disse. Peça autorização para usar nome e foto. Esse conteúdo gera identificação imediata.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-18-ig">Essa é a história de [nome da cliente / "uma das minhas clientes"].
+
+Ela chegou [situação inicial — ex: com o cabelo muito danificado / sem confiança / procurando uma solução há meses].
+
+Depois de [descreva o que foi feito], ela saiu [resultado emocional e estético].
+
+O que ela me disse no final ainda fica comigo: "[trecho do depoimento dela ou algo que ela falou]"
+
+Isso é o que me motiva a fazer o que faço, todo dia.
+
+Quer sentir isso também? Me chama. 💛
+
+#transformação #resultado #[suaprofissão] #beleza #[suacidade] #história</div>
+            <button class="copy-btn" onclick="copyText('ct-18-ig', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">Story — sequência de história</div>
+            <div class="copy-text" id="ct-18-story">Story 1: "Deixa eu te contar sobre [nome da cliente] 🤍"
+Story 2: "Ela chegou [situação inicial]"
+Story 3: "Depois do atendimento, aconteceu isso:" + foto/vídeo do resultado
+Story 4: "O que ela disse foi: [depoimento curto]"
+Story 5: "Esse é o motivo pelo qual eu faço o que faço"
+Story 6: "Me chama se você quer viver isso também 💛"</div>
+            <button class="copy-btn" onclick="copyText('ct-18-story', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+      <div class="strategy-note">
+        <span class="strategy-icon">◆</span>
+        <span class="strategy-text"><strong style="color:var(--gold-light)">Semana 3 concluída!</strong> Sua audiência já te conhece, confia e deseja o que você oferece. Agora é hora de converter esse desejo em agendamentos reais — com clareza, urgência e convite direto.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FASE 4 ===== -->
+<div class="phase-header">
+  <span class="phase-label">Fase 4 — Conversão</span>
+  <span class="phase-badge">transforme em agendamentos</span>
+  <span class="phase-days-tag">Dias 19–21</span>
+</div>
+
+<!-- DIA 19 -->
+<div class="day-card" id="card-19">
+  <div class="day-header" onclick="toggleCard(19)">
+    <div class="day-num urg">19</div>
+    <div class="day-title-wrap"><div class="day-title">Abra sua agenda — crie movimento e urgência</div><div class="day-meta">Semana 4 · Stories + Post</div></div>
+    <span class="day-tag urg">Conversão</span>
+    <div class="day-check" id="check-19" onclick="toggleCheck(event,19)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Stories + Post</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Anuncie a abertura da sua agenda com escassez real. Urgência verdadeira converte — urgência falsa destrói confiança."</div>
+        <div class="content-tip">Use o seu calendário real. Quantas vagas você tem disponíveis? Quais datas? Seja específica. Não invente escassez — use a escassez que já existe no seu tempo. Isso gera movimento orgânico e respeita a confiança que você construiu nas semanas anteriores.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-19-ig">Agenda aberta para [mês/período]. 🤍
+
+Tenho [X] vagas disponíveis — e quem me acompanha sabe que elas somem rápido.
+
+Se você está pensando em marcar, agora é a hora.
+
+✦ [Serviço 1] — a partir de R$[valor]
+✦ [Serviço 2] — a partir de R$[valor]
+✦ [Serviço 3] — a partir de R$[valor]
+
+Como agendar: link na bio ou me chama no direct.
+
+Te espero. 💛
+
+#agendaaberta #[suaprofissão] #[suacidade] #beleza #agendallotada #[seuserviço]</div>
+            <button class="copy-btn" onclick="copyText('ct-19-ig', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">Story — sequência de vagas</div>
+            <div class="copy-text" id="ct-19-story">Story 1: "Agenda de [mês] está aberta! 🎉"
+Story 2: "Tenho [X] vagas disponíveis — [datas/horários]"
+Story 3: "Quem marca primeiro, garante o melhor horário"
+Story 4: "Me chama no direct com 'QUERO AGENDAR' 💛"
+Story 5 (após primeiras reservas): "[X] vagas já preenchidas — correm as que restam!"</div>
+            <button class="copy-btn" onclick="copyText('ct-19-story', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 20 -->
+<div class="day-card" id="card-20">
+  <div class="day-header" onclick="toggleCard(20)">
+    <div class="day-num urg">20</div>
+    <div class="day-title-wrap"><div class="day-title">Quebre as objeções — responda quem ainda hesita</div><div class="day-meta">Semana 4 · Reels direto</div></div>
+    <span class="day-tag urg">Conversão</span>
+    <div class="day-check" id="check-20" onclick="toggleCheck(event,20)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Reels direto ao ponto</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Aborde as 3 principais objeções da sua cliente. Responda com empatia, não com pressão."</div>
+        <div class="content-tip">As objeções mais comuns na área da beleza são: preço, tempo e incerteza do resultado. Grave um vídeo olhando pra câmera e respondendo cada uma de forma honesta. Não force — convença com verdade. Quem estava na dúvida vai se sentir compreendida e dar o passo.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Instagram</div>
+            <div class="copy-text" id="ct-20-ig">Deixa eu adivinhar por que você ainda não agendou.
+
+"É caro demais" → Eu entendo. Mas me conta: quanto você já gastou em soluções que não duraram e não te fizeram se sentir bem? Aqui é investimento — não gasto.
+
+"Não tenho tempo" → O atendimento dura [X minutos/horas]. E o resultado fica por [X tempo]. Vale cada minuto.
+
+"Não sei se é pra mim" → É pra você sim. Me manda uma mensagem e eu te ajudo a entender qual serviço faz mais sentido pro seu caso — sem compromisso.
+
+Pronta pra dar esse passo? Me chama. 💛
+
+#objeções #[suaprofissão] #agendaaberta #beleza #[suacidade] #autoestima</div>
+            <button class="copy-btn" onclick="copyText('ct-20-ig', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">Script — TikTok</div>
+            <div class="copy-text" id="ct-20-tk">[Tom compreensivo, direto]
+"Você ainda não agendou porque acha caro? Deixa eu te responder com honestidade."
+
+[Corte] "O que eu entrego não é só um serviço. É um resultado que você vai carregar por semanas — com autoestima no teto."
+
+[Corte] "Não tem tempo? O atendimento dura [X]. E o resultado fica por [X]."
+
+[Final] "Me chama no direct. Sem compromisso. Só pra conversar."</div>
+            <button class="copy-btn" onclick="copyText('ct-20-tk', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIA 21 -->
+<div class="day-card" id="card-21">
+  <div class="day-header" onclick="toggleCard(21)">
+    <div class="day-num urg">21</div>
+    <div class="day-title-wrap"><div class="day-title">Encerramento e celebração — 21 dias, uma nova fase</div><div class="day-meta">Semana 4 · Post especial + Stories</div></div>
+    <span class="day-tag urg">Conversão</span>
+    <div class="day-check" id="check-21" onclick="toggleCheck(event,21)"></div>
+    <span class="day-chevron">▾</span>
+  </div>
+  <div class="day-body">
+    <div class="canal-block">
+      <div class="canal-label"><span class="canal-dot ig"></span>Instagram — Post + Stories finais</div>
+      <div class="content-block">
+        <div class="content-type">O que fazer hoje</div>
+        <div class="content-hook">"Celebre a jornada e faça um convite claro e carinhoso para agendar. É o momento de converter quem acompanhou tudo."</div>
+        <div class="content-tip">Esse é o post de encerramento do ciclo — mas o começo de uma nova fase para você. Agradeça quem esteve com você esses 21 dias, celebre sua consistência e faça um convite direto. Quem chegou até aqui está pronta para agendar. Não deixe o momento passar.</div>
+        <div class="copy-section">
+          <div class="copy-toggle" onclick="toggleCopy(this)">▸ &nbsp;Ver copy pronta</div>
+          <div class="copy-body">
+            <div class="copy-label">Legenda — Post especial</div>
+            <div class="copy-text" id="ct-21-post">21 dias se passaram.
+
+E eu quero te agradecer — de verdade — por estar aqui.
+
+Por cada visualização, cada comentário, cada mensagem que você me enviou.
+
+Você me mostrou que quando a gente aparece com intenção e cuidado, as pessoas notam.
+
+E agora tenho uma pergunta pra você:
+
+O que você está esperando pra se cuidar de verdade?
+
+Você passou 21 dias vendo que eu me importo, que tenho técnica, que entrego resultado.
+
+Agora é a sua vez de dar o passo.
+
+Me chama no direct. Vamos conversar sobre o que você precisa.
+
+Com amor,
+[Seu nome] 💛
+
+#21dias #[suaprofissão] #obrigada #conquistarclientes #beleza #autoestima #agendaaberta</div>
+            <button class="copy-btn" onclick="copyText('ct-21-post', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">Story — encerramento</div>
+            <div class="copy-text" id="ct-21-story">Story 1: "21 dias. Chegamos juntas até aqui. 🥹"
+Story 2: "Obrigada por me acompanhar, por confiar, por estar aqui"
+Story 3: "Se você ainda não agendou — hoje é o dia 💛"
+Story 4: "Me chama no direct com 'QUERO COMEÇAR' e eu te atendo pessoalmente"
+Story 5: "E pra quem já é minha cliente: obrigada por tudo. Você faz meu trabalho valer a pena. 🤍"</div>
+            <button class="copy-btn" onclick="copyText('ct-21-story', this)">Copiar</button>
+            <div class="copy-label" style="margin-top:14px">Script — TikTok final</div>
+            <div class="copy-text" id="ct-21-tk">[Tom pessoal, íntimo]
+"21 dias se passaram. E eu quero te dizer uma coisa."
+
+[Pausa] "Obrigada por estar aqui. Por assistir. Por confiar."
+
+[Corte] "Se nesses 21 dias você viu que eu apareço, que me importo com resultado — então você já sabe o que fazer."
+
+[Sorrindo] "Me chama. Vamos começar juntas. 💛"</div>
+            <button class="copy-btn" onclick="copyText('ct-21-tk', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+      <div class="strategy-note">
+        <span class="strategy-icon">◆</span>
+        <span class="strategy-text"><strong style="color:var(--gold-light)">Parabéns por completar os 21 dias!</strong> Agora colete depoimentos das novas clientes, use como prova social e repita o ciclo. A consistência é o que separa quem tem agenda cheia de quem ainda está esperando.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BANNER UNIVERSO BEAUTER -->
+<div class="ub-banner">
+  <div class="ub-corner tl"></div>
+  <div class="ub-corner tr"></div>
+  <div class="ub-corner bl"></div>
+  <div class="ub-corner br"></div>
+  <div class="ub-banner-inner">
+    <div class="ub-eyebrow">
+      <span></span>
+      Universo Beauter
+      <span></span>
+    </div>
+    <div class="ub-title">Para quem realmente quer ser uma<br>profissional disputada e se tornar uma <em>Beauter</em>,<br>entre agora no Universo Beauter.</div>
+    <div class="ub-divider"></div>
+    <a class="ub-btn" href="https://anaju08.github.io/Univer_Beauter/" target="_blank" rel="noopener">quero entrar agora</a>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer class="footer">
+  <div class="footer-social">
+    <a class="social-icon" href="https://www.instagram.com/angelamoraesstudio" target="_blank" rel="noopener" title="Instagram">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+      </svg>
+    </a>
+    <a class="social-icon" href="https://www.tiktok.com/@angela.moraes27" target="_blank" rel="noopener" title="TikTok">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.77a4.85 4.85 0 01-1.02-.08z"/>
+      </svg>
+    </a>
+  </div>
+  <div class="footer-gold-line"></div>
+  <div class="footer-brand">Universo Beauter</div>
+  <div class="footer-sub">© 2026 Angela Moraes · Todos os direitos reservados</div>
+</footer>
+
+<script>
+var TOTAL=21;
+
+/* NÉVOA DOURADA */
+var canvas=document.getElementById('mist');
+var ctx=canvas.getContext('2d');
+var W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();
+window.addEventListener('resize',resize);
+
+function mkMist(){
+  return{
+    x:Math.random()*W,
+    y:Math.random()*H,
+    r:Math.random()*260+80,
+    a:0,
+    ta:Math.random()*0.10+0.04,
+    dx:(Math.random()-0.5)*0.18,
+    dy:-Math.random()*0.12-0.03,
+    col:Math.random()>0.5?'rgba(201,168,76,':'rgba(220,185,90,'
+  };
+}
+for(var i=0;i<28;i++)particles.push(mkMist());
+
+var sparks=[];
+function mkSpark(){
+  return{
+    x:Math.random()*W,y:Math.random()*H,
+    r:Math.random()*2.2+0.6,
+    a:Math.random()*0.9,
+    phase:Math.random()*Math.PI*2,
+    da:(Math.random()-0.5)*0.014,
+    dy:-Math.random()*0.28-0.06,
+    dx:(Math.random()-0.5)*0.12
+  };
+}
+for(var j=0;j<30;j++)sparks.push(mkSpark());
+
+function anim(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(function(p){
+    p.a+=0.0008;if(p.a>p.ta)p.a=p.ta;
+    p.x+=p.dx;p.y+=p.dy;
+    if(p.y<-p.r){Object.assign(p,mkMist());p.y=H+p.r;}
+    if(p.x<-p.r||p.x>W+p.r){Object.assign(p,mkMist());p.x=Math.random()*W;}
+    var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+    g.addColorStop(0,p.col+p.a+')');
+    g.addColorStop(1,p.col+'0)');
+    ctx.fillStyle=g;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+  });
+  sparks.forEach(function(s){
+    s.y+=s.dy;s.x+=s.dx;
+    s.phase=(s.phase||0)+0.018;
+    s.a=0.35+0.5*Math.abs(Math.sin(s.phase));
+    if(s.y<-5){s.y=H+5;s.x=Math.random()*W;s.phase=Math.random()*Math.PI*2;}
+    ctx.globalAlpha=Math.min(0.9,s.a);
+    ctx.fillStyle='#C9A84C';
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  requestAnimationFrame(anim);
+}
+anim();
+
+function toggleCard(n){var c=document.getElementById('card-'+n);c.classList.toggle('open');}
+function toggleCheck(e,n){
+  e.stopPropagation();
+  var ch=document.getElementById('check-'+n);
+  var ca=document.getElementById('card-'+n);
+  ch.classList.toggle('done');
+  if(ch.classList.contains('done')){ch.textContent='✓';ca.classList.add('completed');}
+  else{ch.textContent='';ca.classList.remove('completed');}
+  updateProgress();saveState();
+}
+function toggleCopy(el){
+  var body=el.nextElementSibling;
+  body.classList.toggle('open');
+  el.textContent=body.classList.contains('open')?'▾  Fechar copy':'▸  Ver copy pronta';
+}
+function copyText(id,btn){
+  var el=document.getElementById(id);
+  var text=el.innerText.replace(btn.outerHTML,'').trim();
+  navigator.clipboard.writeText(text).then(function(){
+    btn.textContent='Copiado!';btn.classList.add('copied');
+    setTimeout(function(){btn.textContent='Copiar';btn.classList.remove('copied');},2000);
+  });
+}
+function updateProgress(){
+  var done=document.querySelectorAll('.day-check.done').length;
+  var pct=Math.round((done/TOTAL)*100);
+  document.getElementById('gp-fill').style.width=pct+'%';
+  document.getElementById('gp-pct').textContent=pct+'%';
+  document.getElementById('gp-sub').textContent=done+' de '+TOTAL+' dias concluídos';
+  document.getElementById('done-count').textContent=done;
+}
+function saveState(){
+  var s={};
+  for(var i=1;i<=TOTAL;i++){var c=document.getElementById('check-'+i);s['d'+i]=c?c.classList.contains('done'):false;}
+  try{localStorage.setItem('ac_v2',JSON.stringify(s));}catch(e){}
+}
+function loadState(){
+  var raw;try{raw=localStorage.getItem('ac_v2');}catch(e){}
+  if(!raw)return;
+  var s=JSON.parse(raw);
+  for(var i=1;i<=TOTAL;i++){
+    if(s['d'+i]){
+      var ch=document.getElementById('check-'+i);
+      var ca=document.getElementById('card-'+i);
+      if(ch){ch.classList.add('done');ch.textContent='✓';}
+      if(ca)ca.classList.add('completed');
+    }
+  }
+  updateProgress();
+}
+loadState();
+</script>
+</body>
+</html>
